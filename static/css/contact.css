@@ -1,0 +1,118 @@
+/* ===== General ===== */
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2c3e50);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== Fondo Canvas ===== */
+#techCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== Header ===== */
+header {
+    position: absolute;
+    top: 20px;
+    text-align: center;
+    z-index: 2;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #fff;
+}
+
+/* ===== Botón ===== */
+.btn-inicio {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+    transition: all 0.3s ease;
+}
+.btn-inicio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 198, 255, 0.5);
+}
+
+/* ===== Tarjeta ===== */
+.contact-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px 40px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+    max-width: 400px;
+    width: 90%;
+    margin: 100px auto 40px auto;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Texto y efectos ===== */
+.glow {
+    color: #fff;
+    text-shadow: 0 0 10px #00c6ff, 0 0 20px #00c6ff, 0 0 30px #00c6ff;
+    animation: glowPulse 2s infinite alternate;
+}
+@keyframes glowPulse {
+    from { text-shadow: 0 0 10px #00c6ff; }
+    to { text-shadow: 0 0 20px #66ffff; }
+}
+
+/* ===== Lista ===== */
+.trabajos {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: left;
+}
+.trabajos li {
+    background: rgba(255, 255, 255, 0.05);
+    margin: 6px 0;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s, transform 0.3s;
+}
+.trabajos li:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.6rem; }
+    .contact-card {
+        padding: 20px;
+        margin-top: 80px;
+    }
+    .trabajos li {
+        font-size: 0.9rem;
+    }
+}

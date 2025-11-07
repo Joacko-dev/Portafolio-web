@@ -1,0 +1,297 @@
+/* ==== Estilos generales ==== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before { content: ""; 
+  position: fixed; 
+  top: 0; left: 0; 
+  width: 100%; height: 100%;
+  background: url("../img/fondo.jpg") 
+  no-repeat center center fixed; background-size: cover; 
+  filter: blur(4px) brightness(0.6); z-index: -1; }
+
+.content-wrap {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+main h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #0d6efd, #00c3ff, #0d6efd);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+main p.lead {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+footer {
+  height: 80px;
+  background-color: #1e1e1e;
+}
+
+/* ==== Modales ==== */
+.modal-backdrop.show {
+  backdrop-filter: blur(50px);
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+  background-color: #1e1e1e;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.9);
+}
+
+.modal-body img {
+  border-radius: 8px;
+  width: 100%;
+  max-width: 300px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.modal-body img:hover {
+  transform: scale(1.05);
+}
+
+/* ==== Blur del fondo cuando se abre un modal ==== */
+body.modal-open .navbar,
+body.modal-open .content-wrap,
+body.modal-open #proyectos,
+body.modal-open footer {
+  filter: blur(5px);
+  transition: filter 0.3s ease;
+}
+
+/* ==== Iconos sociales ==== */
+.social-icons a img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  margin: 0 8px;
+  transition: transform 0.2s ease;
+  filter: brightness(0.9);
+}
+
+.social-icons a img:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+/* ==== Proyectos ==== */
+#proyectos {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+#proyectos.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#proyectos h2 {
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+}
+
+#proyectos .card {
+  position: relative;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.3s ease;
+  border: none;
+  background-color: #212529;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#proyectos .card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#proyectos .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.8);
+}
+
+#proyectos .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+#proyectos .card:hover::after {
+  transform: translateX(100%);
+}
+
+#proyectos .card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ==== Botones ==== */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ==== Animación contenido principal ==== */
+.content-wrap main {
+  animation: fadeInUp 1s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== Modal de proyecto estilo responsive ==== */
+@media (max-width: 767px) {
+  #proyectoModal .modal-body {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #proyectoModal .modal-body img {
+    margin-bottom: 15px;
+    max-width: 100%;
+  }
+
+  main h1 {
+    font-size: 2.2rem;
+  }
+
+  main p.lead {
+    font-size: 1.1rem;
+  }
+
+  #proyectos .card img {
+    height: 180px;
+  }
+}
+
+/* ==== SOBRE MÍ ==== */
+#modalSobreMi .modal-content {
+  background: #121212; /* Fondo más oscuro para mayor contraste */
+  color: #e5e5e5; /* Texto principal más claro */
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #0d6efd; /* Borde azul sutil */
+  box-shadow: 0 0 25px rgba(13, 110, 253, 0.2);
+  animation: aparecerModal 0.6s ease both;
+}
+
+#modalSobreMi .modal-header {
+  border-bottom: none;
+}
+
+#modalSobreMi .btn-close-white {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+#modalSobreMi .btn-close-white:hover {
+  opacity: 1;
+}
+
+#modalSobreMi img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0d6efd;
+  box-shadow: 0 0 20px rgba(13, 110, 253, 0.4);
+  transition: transform 0.3s ease;
+  animation: aparecer 0.6s ease forwards;
+}
+
+#modalSobreMi img:hover {
+  transform: scale(1.05);
+}
+
+/* Títulos dentro del modal */
+#modalSobreMi h4,
+#modalSobreMi h5 {
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+/* Párrafos de descripción */
+#modalSobreMi p {
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Texto "muted" de Bootstrap */
+#modalSobreMi .text-muted {
+  color: #b0b0b0 !important;
+}
+
+/* Listas (Educación / Idiomas) */
+#modalSobreMi ul li {
+  color: #dddddd;
+  margin-bottom: 0.4rem;
+}
+
+/* Animaciones */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

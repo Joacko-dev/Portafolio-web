@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto</title>
+  <link rel="stylesheet" href="static/css/contact.css">
+</head>
+<body>
+  <!-- Fondo Canvas -->
+  <canvas id="techCanvas"></canvas>
+
+  <header>
+    <h1>Contacto</h1>
+    <nav>
+      <a href="index.html" class="btn-inicio">🏠 Inicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="contact-card">
+      <h2 class="glow">Joaquín Fernández</h2>
+      <p>💻 Técnico en Programación</p>
+      <p>📧 <a href="mailto:devjoaco@hotmail.com">devjoaco@hotmail.com</a></p>
+
+      <hr>
+
+      <ul class="trabajos">
+        <li>🌐 Diseño y desarrollo web responsive</li>
+        <li>🎁 Tarjetas web para eventos</li>
+        <li>🗃️ Sistemas de stock</li>
+        <li>💲 Sistemas de venta</li>
+        <li>🏫 Aplicaciones de escritorio o web</li>
+        <li>📊 Paneles de administración</li>
+        <li>⚙️ Automatización en Python</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Script del fondo animado -->
+  <script>
+    const canvas = document.getElementById("techCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let icons = [];
+    const iconPaths = [
+      "static/img/icons/python.png",
+      "static/img/icons/java.png",
+      "static/img/icons/mysql.png",
+      "static/img/icons/html.png",
+      "static/img/icons/css.png",
+      "static/img/icons/vscode.png"
+    ];
+
+    let loadedIcons = [];
+    let W, H;
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // Cargar íconos con callback al cargar
+    iconPaths.forEach((path) => {
+      const img = new Image();
+      img.src = path;
+      img.onload = () => loadedIcons.push(img);
+    });
+
+    // Crear objetos animados
+    function createIcons() {
+      icons = [];
+      for (let i = 0; i < 12; i++) {
+        const icon = loadedIcons[Math.floor(Math.random() * loadedIcons.length)];
+        icons.push({
+          img: icon,
+          x: Math.random() * W,
+          y: Math.random() * H - H,
+          speed: 0.3 + Math.random() * 1,
+          size: 26 + Math.random() * 28,
+          rotation: Math.random() * 360
+        });
+      }
+    }
+
+    // Animación
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = 0.15;
+
+      icons.forEach((icon) => {
+        ctx.save();
+        ctx.translate(icon.x, icon.y);
+        ctx.rotate((icon.rotation * Math.PI) / 180);
+        ctx.drawImage(icon.img, -icon.size / 2, -icon.size / 2, icon.size, icon.size);
+        ctx.restore();
+
+        icon.y += icon.speed;
+        icon.rotation += 0.15;
+
+        if (icon.y > H + 50) {
+          icon.y = -50;
+          icon.x = Math.random() * W;
+        }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    // Esperar a que se carguen los íconos antes de animar
+    window.addEventListener("load", () => {
+      const waitForIcons = setInterval(() => {
+        if (loadedIcons.length === iconPaths.length) {
+          createIcons();
+          animate();
+          clearInterval(waitForIcons);
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>
